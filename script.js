@@ -1,14 +1,26 @@
-const menuBtn = document.getElementById("menuBtn");
-const navLinks = document.getElementById("navLinks");
 
-menuBtn.addEventListener("click", function () {
-    navLinks.classList.toggle("active");
-});
+// Smooth scrolling for navigation links
 
-const links = document.querySelectorAll(".nav-links a");
+document.querySelectorAll('.navbar a').forEach(link => {
+    link.addEventListener('click', function(event) {
 
-links.forEach(function (link) {
-    link.addEventListener("click", function () {
-        navLinks.classList.remove("active");
+        const target = document.querySelector(this.getAttribute('href'));
+
+        if (target) {
+            event.preventDefault();
+
+            target.scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
     });
 });
+
+// Display current year in footer
+
+const footer = document.querySelector('footer p');
+
+if (footer) {
+    footer.innerHTML =
+        `© ${new Date().getFullYear()} Sindhuja G A | Personal Portfolio`;
+}
